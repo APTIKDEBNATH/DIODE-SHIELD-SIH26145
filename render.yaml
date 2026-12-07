@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: diode-shield-sih26145
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: KEEPALIVE_INTERVAL_SEC
+        value: "600"
