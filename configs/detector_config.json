@@ -1,0 +1,32 @@
+{
+  "system": "DIODE-SHIELD // NTRO SIH26145",
+  "version": "1.4.0",
+  "enclave_mode": "PASSIVE_RX_ONLY",
+  "flow_table": {
+    "inactive_timeout_sec": 15.0,
+    "active_timeout_sec": 60.0,
+    "max_flows": 100000
+  },
+  "sliding_window": {
+    "entropy_window_sec": 5.0
+  },
+  "periodicity": {
+    "min_events": 8,
+    "autocorr_threshold": 0.70,
+    "max_history_per_tuple": 64
+  },
+  "detection_thresholds": {
+    "syn_flood_syn_ratio": 0.90,
+    "syn_flood_src_entropy_max": 1.20,
+    "syn_flood_min_pps": 500.0,
+    "dns_tunnel_entropy_min": 3.85,
+    "dns_tunnel_query_len_min": 65,
+    "isolation_forest_contamination": 0.02,
+    "precision_at_k_default": 50
+  },
+  "paths": {
+    "models_dir": "data/models",
+    "pcaps_dir": "data/pcaps",
+    "synthetic_csv": "data/synthetic_flows.csv"
+  }
+}
