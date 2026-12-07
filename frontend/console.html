@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DIODE SHIELD | Live Console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314534A'/%3E%3Cpath d='M4 8h8M9 5l3 3-3 3' stroke='%23fff' stroke-width='1.8' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/editorial.css?v=20261208c">
+  <link rel="stylesheet" href="css/console.css?v=20261208c">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- SHARED STICKY NAVIGATION -->
+  <nav class="landing-nav" aria-label="Console navigation">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="brand-wordmark">DIODE SHIELD</a>
+
+      <div class="nav-links">
+        <a href="#traffic">Traffic</a>
+        <a href="#alerts">Alerts</a>
+      </div>
+
+      <div class="console-controls">
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Switch to dark mode">
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="pauseBtn" class="icon-pill" type="button" aria-pressed="false">Pause</button>
+        <div class="speed-slider-wrap" aria-label="Replay speed slider">
+          <input id="speedSlider" type="range" min="1" max="5" step="0.5" value="1" aria-label="Replay speed">
+          <span id="speedReadout" class="speed-readout">1.0X</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="console-shell">
+    <!-- ONE-WAY SAFETY BAR + PCAP LOADER -->
+    <div class="status-bar" data-reveal>
+      <div class="status-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="sourceLabel">Upload your own file to check the diagnostics</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="file-upload-btn" for="pcapFile">
+          Upload .pcap File
+          <input id="pcapFile" type="file" accept=".pcap,.cap" hidden>
+        </label>
+        <button id="resetLiveBtn" class="icon-pill" type="button">View Live Reports</button>
+      </div>
+    </div>
+
+    <!-- 1. TEST A SCENARIO -->
+    <section class="block-section" data-reveal>
+      <div class="block-head">
+        <h1 class="block-title">Pick a Traffic Scenario to Test</h1>
+        <p class="block-note">Watch how the AI spots attacks using only incoming packet timing and headers.</p>
+      </div>
+      <div class="scenario-pills" id="scenarioList">
+        <button class="scn-btn active" data-scn="0" type="button">Normal Traffic<small>Safe everyday activity</small></button>
+        <button class="scn-btn" data-scn="1" type="button">SYN Flood<small>Heavy connection spam</small></button>
+        <button class="scn-btn" data-scn="2" type="button">Hidden Beacon<small>Steady botnet check-ins</small></button>
+        <button class="scn-btn" data-scn="3" type="button">DNS Tunnel<small>Data hidden in lookups</small></button>
+        <button class="scn-btn" data-scn="4" type="button">Slow Drip Attack<small>Long, low-speed stall</small></button>
+        <button class="scn-btn" data-scn="5" type="button">Port Scan<small>Probing many doors</small></button>
+        <button class="scn-btn" data-scn="6" type="button">Random Domains<small>Fake generated names</small></button>
+        <button class="scn-btn" data-scn="7" type="button">Data Spike<small>Large sudden transfer</small></button>
+      </div>
+      <div class="scenario-summary">
+        <span id="scnExplain">Traffic looks normal. Connections come from many healthy users at steady speeds.</span>
+        <span id="scnStatusTag" class="status-tag">All Clear</span>
+      </div>
+    </section>
+
+    <!-- 2. FOUR SIMPLE METRICS -->
+    <section class="metrics-row" data-reveal>
+      <div class="metric-card">
+        <div class="metric-label">Traffic Speed</div>
+        <div class="metric-num"><span id="valSpeed">620</span><span class="metric-unit">Mbps</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Connections</div>
+        <div class="metric-num" id="valFlows">12,480</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Threats Found</div>
+        <div class="metric-num" id="valThreats">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Data Sent Back</div>
+        <div class="metric-num" style="color:var(--accent-primary)">0<span class="metric-unit">Bytes</span></div>
+      </div>
+    </section>
+
+    <!-- 3. TRAFFIC STREAM + 3 SIMPLE CHECKS -->
+    <section id="traffic" class="console-split" data-reveal>
+      <div class="panel-card">
+        <div class="block-head" style="margin-bottom:4px">
+          <h2 class="block-title">Live Traffic Wave</h2>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:var(--accent-primary)"></i>Normal</span>
+            <span><i class="legend-dot" style="background:var(--copper-text)"></i>Suspicious Burst</span>
+          </div>
+        </div>
+        <p class="block-note">Shows how much data is arriving every half-second.</p>
+        <canvas id="trafficCanvas" aria-label="Live incoming traffic chart"></canvas>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="block-title">3 Simple Signal Checks</h2>
+        <p class="block-note">How the detector tells attacks apart without opening payloads.</p>
+
+        <div class="check-list">
+          <div class="check-item" id="chkSpread">
+            <div class="check-top">
+              <span>Traffic Source Spread</span>
+              <span class="check-val" id="valSpread">3.84 / 4.5</span>
+            </div>
+            <div class="check-track"><div class="check-fill" id="barSpread"></div></div>
+            <div class="check-desc" id="descSpread">Healthy mix of different senders</div>
+          </div>
+
+          <div class="check-item" id="chkTiming">
+            <div class="check-top">
+              <span>Repeated Timing Pattern</span>
+              <span class="check-val" id="valTiming">12%</span>
+            </div>
+            <div class="check-track"><div class="check-fill" id="barTiming"></div></div>
+            <div class="check-desc" id="descTiming">Normal random arrival times</div>
+          </div>
+
+          <div class="check-item" id="chkDns">
+            <div class="check-top">
+              <span>Domain Name Randomness</span>
+              <span class="check-val" id="valDns">2.91 / 5.0</span>
+            </div>
+            <div class="check-track"><div class="check-fill" id="barDns"></div></div>
+            <div class="check-desc" id="descDns">Standard readable domain names</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECENT ALERTS TABLE -->
+    <section id="alerts" class="panel-card" data-reveal>
+      <div class="block-head">
+        <div>
+          <h2 class="block-title">Recent Alerts</h2>
+          <p class="block-note">Click any row to see why it was flagged and what to do next.</p>
+        </div>
+        <div class="table-tools">
+          <input id="searchBox" type="search" placeholder="Search alerts...">
+          <select id="riskFilter" aria-label="Filter by risk">
+            <option value="ALL">All Risks</option>
+            <option value="HIGH">High Risk</option>
+            <option value="MEDIUM">Medium Risk</option>
+            <option value="LOW">Normal</option>
+          </select>
+          <button id="exportBtn" class="icon-pill" type="button">Export JSON</button>
+          <button id="clearBtn" class="icon-pill" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>What Happened</th>
+              <th>Risk Level</th>
+              <th>Source &rarr; Target</th>
+              <th>Confidence</th>
+              <th>Main Clue</th>
+            </tr>
+          </thead>
+          <tbody id="alertBody"></tbody>
+        </table>
+        <div class="empty-msg" id="emptyMsg" hidden>No matching alerts right now.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIMPLE SLIDE-OVER DETAILS PANEL -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--copper-text)" id="dRisk">HIGH RISK</div>
+        <h2 id="dTitle">Alert Details</h2>
+      </div>
+      <button id="closeDrawer" class="icon-pill" type="button">Close &times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="info-pairs" id="dPairs"></div>
+
+      <div class="drawer-sub">Why Was This Flagged?</div>
+      <p class="block-note" style="margin-bottom:12px">Longer copper bars show which clues contributed most to this alert.</p>
+      <div id="dReasons"></div>
+
+      <div class="drawer-sub">What To Do Next (Safe Offline Steps)</div>
+      <div class="advice-card" id="dAdvice"></div>
+    </div>
+  </aside>
+
+  <script src="js/editorial.js?v=20261208c"></script>
+  <script src="js/pcap_client.js?v=20261208c"></script>
+  <script src="js/console.js?v=20261208c"></script>
+</body>
+</html>
