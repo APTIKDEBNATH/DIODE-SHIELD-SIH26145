@@ -1,0 +1,30 @@
+# Python & Cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated Datasets & Serialized Models (reproducible via scripts/)
+data/synthetic_flows.csv
+data/models/*.pkl
+data/models/*.json
+
+# Documents, Reports, Presentations & Report Figures
+*.docx
+*.pptx
+*.pdf
+SIH26145_RESEARCH_AND_WORKFLOW_REPORT.md
+SIH26145_ALL_SCENARIO_EXAMPLES.md
+figures/
+scripts/build_*.py
+scripts/generate_figures.py
+scripts/check_pages.ps1
+scripts/export_slides.ps1
+scripts/test_2col.py
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.env
