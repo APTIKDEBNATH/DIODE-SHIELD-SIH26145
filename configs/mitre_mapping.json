@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "label_id": 0,
+    "classification": "Baseline telemetry",
+    "severity": "LOW",
+    "mitre_id": "NONE",
+    "mitre_name": "NO ACTIVE TECHNIQUE",
+    "tactic": "Nominal",
+    "guidance": "Continue passive monitoring and maintain RX-side feature drift checks."
+  },
+  "syn_flood": {
+    "label_id": 1,
+    "classification": "SYN flood / volumetric",
+    "severity": "CRITICAL",
+    "mitre_id": "T1498.001",
+    "mitre_name": "Direct Network Flood",
+    "tactic": "Impact",
+    "guidance": "Notify NOC/SOC via out-of-band management plane. Review upstream provider filtering and capacity controls; do not attempt mitigation across the diode."
+  },
+  "c2_beacon": {
+    "label_id": 2,
+    "classification": "C2 beacon / periodic",
+    "severity": "HIGH",
+    "mitre_id": "T1071.001",
+    "mitre_name": "Application Layer Protocol: Web Protocols",
+    "tactic": "Command and Control",
+    "guidance": "Correlate 5-tuple metadata with resolver and endpoint logs out-of-band. Escalate suspected internal hosts for offline containment."
+  },
+  "dns_tunnel": {
+    "label_id": 3,
+    "classification": "DNS tunnel / entropy",
+    "severity": "CRITICAL",
+    "mitre_id": "T1048.003",
+    "mitre_name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+    "tactic": "Exfiltration",
+    "guidance": "Apply Response Policy Zone (RPZ) and TXT/NULL rate limits on authorized DNS resolvers via the separate management plane."
+  },
+  "slowloris": {
+    "label_id": 4,
+    "classification": "Slowloris / persistent trickle",
+    "severity": "HIGH",
+    "mitre_id": "T1499.001",
+    "mitre_name": "Endpoint Denial of Service: OS Exhaustion Flood",
+    "tactic": "Impact",
+    "guidance": "Alert service owners to inspect listener connection-state tables and tune reverse-proxy header timeouts out-of-band."
+  },
+  "port_scan": {
+    "label_id": 5,
+    "classification": "Port sweep / reconnaissance",
+    "severity": "HIGH",
+    "mitre_id": "T1046",
+    "mitre_name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "guidance": "Correlate source host metadata against authorized vulnerability-scanner schedules; update perimeter ACLs via out-of-band management."
+  },
+  "dga_lookup": {
+    "label_id": 6,
+    "classification": "DGA domains / NXDOMAIN",
+    "severity": "CRITICAL",
+    "mitre_id": "T1568.002",
+    "mitre_name": "Dynamic Resolution: Domain Generation Algorithms",
+    "tactic": "Command and Control",
+    "guidance": "Cross-check high-entropy DNS labels against passive threat-intel feeds and sinkhole suspect domains at managed resolvers."
+  },
+  "exfiltration": {
+    "label_id": 7,
+    "classification": "Exfiltration staging / burst",
+    "severity": "CRITICAL",
+    "mitre_id": "T1041",
+    "mitre_name": "Exfiltration Over C2 Channel",
+    "tactic": "Exfiltration",
+    "guidance": "Validate network segment directionality with architecture owners and escalate anomalous burst volumes to Incident Response out-of-band."
+  }
+}
