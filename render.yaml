@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: diode-shield-sih26145
+    name: diode-shield
     runtime: python
     plan: free
     buildCommand: pip install --upgrade pip
