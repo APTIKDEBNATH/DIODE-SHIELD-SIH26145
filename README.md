@@ -1,9 +1,7 @@
-# Project SIH26145: AI-Based Detection of Cyber Threats in Unidirectional IP Traffic
+# DIODE SHIELD: AI-Based Detection of Cyber Threats in Unidirectional IP Traffic
 
-> **Smart India Hackathon (SIH)**  
-> **Organization:** National Technical Research Organisation (NTRO)  
-> **Theme:** Blockchain & Cybersecurity  
-> **Problem Statement ID:** 26145 / SIH26145  
+> **DIODE SHIELD** — AI-Based Threat Detection in Unidirectional IP Traffic
+> **Live Demo:** [https://diodeshield.onrender.com](https://diodeshield.onrender.com)
 
 ---
 
@@ -28,10 +26,9 @@ An end-to-end, high-performance **AI/ML-driven threat detection pipeline** desig
 
 ---
 
-## 📖 Detailed Research & Technical Documentation
+## 🌐 Live Demo
 
-For the comprehensive 10-section research paper, mathematical formulations, threat modeling, architecture diagrams, and 25-day execution roadmap, see:
-- [SIH26145 Detailed Research Report & Workflow](file:///c:/Users/akdeb/Desktop/experiments/SIH26145/SIH26145_RESEARCH_AND_WORKFLOW_REPORT.md)
+- **Interactive Dashboard & Detection Console:** [https://diodeshield.onrender.com](https://diodeshield.onrender.com)
 
 ---
 
